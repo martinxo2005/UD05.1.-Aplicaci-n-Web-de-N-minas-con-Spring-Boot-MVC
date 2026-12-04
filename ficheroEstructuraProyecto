@@ -1,0 +1,33 @@
+Gestion_Nominas_SpringBoot/
+├── pom.xml
+└── src/
+    └── main/
+        ├── java/com/empresa/nominas/
+        │   ├── NominasSpringBootApplication.java
+        │   ├── domain/
+        │   │   ├── Empleado.java
+        │   │   ├── Nomina.java
+        │   │   └── EmpleadoSalarioDTO.java
+        │   ├── repository/
+        │   │   ├── EmpleadoRepository.java
+        │   │   └── NominaRepository.java
+        │   ├── service/
+        │   │   ├── EmpleadoService.java
+        │   │   └── EmpleadoServiceImpl.java
+        │   ├── web/
+        │   │   └── EmpleadoWebController.java
+        │   └── rest/
+        │       └── EmpleadoRestController.java
+        └── resources/
+            ├── application.properties
+            ├── static/css/
+            │   └── styles.css
+            └── templates/
+                ├── index.html
+                ├── mostrarEmpleados.html
+                ├── buscarSalario.html
+                ├── mostrarSalario.html
+                ├── buscarEmpleados.html
+                ├── resultadoBusqueda.html
+                ├── modificarEmpleado.html
+                └── error.html
