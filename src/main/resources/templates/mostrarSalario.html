@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Salario del Empleado</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>Salario Calculado</h2>
+        <table th:if="${empleado != null}">
+            <tr><th>DNI</th><td th:text="${empleado.dni}"></td></tr>
+            <tr><th>Nombre</th><td th:text="${empleado.nombre}"></td></tr>
+            <tr><th>Categoría</th><td th:text="${empleado.categoria}"></td></tr>
+            <tr><th>Años Trabajados</th><td th:text="${empleado.anyos}"></td></tr>
+            <tr>
+                <th>Salario Total</th>
+                <td><strong th:text="${#numbers.formatDecimal(salario, 1, 2) + ' €'}"></strong></td>
+            </tr>
+        </table>
+        <br>
+        <a th:href="@{/buscarSalario}" class="btn">Nueva consulta</a>
+        <a th:href="@{/}" class="btn btn-secondary">Menú principal</a>
+    </div>
+</body>
+</html>

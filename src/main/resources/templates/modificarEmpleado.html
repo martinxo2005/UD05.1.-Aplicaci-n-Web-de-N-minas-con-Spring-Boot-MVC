@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modificar Empleado</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>Modificar Datos del Empleado</h2>
+        <form th:if="${empleado != null}" th:action="@{/modificarEmpleado}" method="post">
+            <div class="form-group">
+                <label>DNI (No editable):</label>
+                <input type="text" name="dni" th:value="${empleado.dni}" readonly style="background-color: #e9ecef;">
+            </div>
+
+            <div class="form-group">
+                <label>Nombre:</label>
+                <input type="text" name="nombre" th:value="${empleado.nombre}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Sexo:</label>
+                <select name="sexo">
+                    <option value="M" th:selected="${empleado.sexo == 'M'}">Masculino (M)</option>
+                    <option value="F" th:selected="${empleado.sexo == 'F'}">Femenino (F)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Categoría (1-10):</label>
+                <input type="number" name="categoria" th:value="${empleado.categoria}" min="1" max="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Años Trabajados:</label>
+                <input type="number" name="anyos" th:value="${empleado.anyos}" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Sueldo Actual (Calculado automáticamente):</label>
+                <input type="text" th:value="${#numbers.formatDecimal(salario, 1, 2) + ' €'}" disabled style="background-color: #e9ecef; font-weight: bold;">
+            </div>
+
+            <br>
+            <button type="submit" class="btn">Guardar Cambios</button>
+        </form>
+        <br>
+        <a th:href="@{/buscarEmpleados}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</body>
+</html>
